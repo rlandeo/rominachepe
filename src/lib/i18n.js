@@ -23,9 +23,11 @@ export function switchLocalePath(pathname, target) {
   return parts.join("/").replace(/\/$/, "") || `/${target}`;
 }
 
-// Story slug ("home", "producciones/rota") → URL del idioma
+// Story slug ("home", "producciones/rota", o "en/bio" si viene con idioma de Storyblok) → URL del idioma
 export function storyPath(fullSlug, lang) {
-  const slug = (fullSlug || "").replace(/^\/+|\/+$/g, "");
+  let slug = (fullSlug || "").replace(/^\/+|\/+$/g, "");
+  const [first, ...rest] = slug.split("/");
+  if (hasLocale(first)) slug = rest.join("/");
   if (!slug || slug === "home") return `/${lang}`;
   return `/${lang}/${slug}`;
 }

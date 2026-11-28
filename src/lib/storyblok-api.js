@@ -44,7 +44,13 @@ export async function fetchStory(slug, lang, options) {
     try {
       const data = await sbGet(`cdn/stories/${candidate}`, params, options);
       if (data?.story) return data.story;
-    } catch {
+    } catch (err) {
+      if (err?.status === 401 && options?.forceDraft) {
+        console.warn(
+          "[storyblok] 401 al pedir versión draft: usá un token de tipo Preview en NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN para previsualizar borradores en el Visual Editor."
+        );
+        return fetchStory(slug, lang, { ...options, forceDraft: false });
+      }
       // 404 → probar el siguiente candidato
     }
   }
