@@ -1,0 +1,25 @@
+{
+  "name": "rominachepe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:https": "next dev --experimental-https",
+    "build": "next build",
+    "start": "next start",
+    "sb:components": "node --env-file-if-exists=.env --env-file-if-exists=.env.local storyblok/scripts/push-components.mjs",
+    "sb:assets": "node --env-file-if-exists=.env --env-file-if-exists=.env.local storyblok/scripts/upload-assets.mjs",
+    "sb:stories": "node --env-file-if-exists=.env --env-file-if-exists=.env.local storyblok/scripts/push-stories.mjs",
+    "sb:sync": "npm run sb:components && npm run sb:assets && npm run sb:stories"
+  },
+  "dependencies": {
+    "@storyblok/react": "^7.5.2",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6"
+  }
+}

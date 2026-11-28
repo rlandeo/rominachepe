@@ -1,0 +1,19 @@
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin-bottom: var(--space-lg);
+}
+
+.md {
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+}
+
+.lg {
+  font-size: var(--text-lg);
+  line-height: var(--leading-quote);
+}
+
+.accent {
+  color: var(--color-accent);
+}

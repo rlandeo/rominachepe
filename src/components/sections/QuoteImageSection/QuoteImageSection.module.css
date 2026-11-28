@@ -1,0 +1,44 @@
+.box {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+}
+
+.reverse {
+  flex-direction: row-reverse;
+}
+
+.phrase {
+  flex: 1 1 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xxl);
+  line-height: var(--leading-tight);
+}
+
+.phrase :global(strong),
+.phrase :global(b) {
+  font-weight: inherit;
+  color: var(--color-accent);
+}
+
+.media {
+  position: relative;
+  flex: 0 0 45.2%; /* 565 / 1250 */
+  aspect-ratio: 565 / 766;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .box,
+  .reverse {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .media {
+    flex-basis: auto;
+  }
+}

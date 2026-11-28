@@ -1,0 +1,15 @@
+/* Arranca alineada al contenedor y se extiende hasta el borde derecho */
+.section {
+  padding-left: var(--container-offset);
+}
+
+.carousel > div:last-child {
+  /* flechas alineadas al borde derecho del contenedor */
+  padding-right: var(--container-offset);
+}
+
+.image {
+  height: clamp(16rem, 10rem + 26vw, 43.25rem); /* 692px @ 1512px */
+  width: auto;
+  max-width: 85vw;
+}

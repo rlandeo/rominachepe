@@ -1,0 +1,87 @@
+.hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(36rem, 64.15vw, 100svh); /* 970px @ 1512px */
+  overflow: hidden;
+  color: var(--color-light); /* siempre sobre imagen */
+  background: var(--color-bg-primary);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-position: 30% center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-lg);
+}
+
+.title {
+  font-size: var(--text-display);
+}
+
+/* Portada: bloque de textos a la derecha, centrado verticalmente */
+.home .content {
+  justify-content: center;
+}
+
+.home .texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 30rem);
+}
+
+.home .subtitle {
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: var(--leading-body);
+  text-align: right;
+}
+
+/* Producción: título y galardones abajo a la derecha */
+.production .content {
+  justify-content: flex-end;
+  padding-bottom: var(--space-xl);
+}
+
+.production .title {
+  font-size: clamp(3.5rem, 2.2rem + 5.5vw, 6.75rem); /* 56 → 108px */
+  text-align: right;
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-md) clamp(1.5rem, 1rem + 2vw, 2.875rem);
+}
+
+@media (max-width: 767px) {
+  .home .content {
+    justify-content: flex-end;
+  }
+
+  .image {
+    object-position: 20% center;
+  }
+
+  .extra {
+    justify-content: flex-start;
+  }
+}

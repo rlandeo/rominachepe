@@ -1,0 +1,18 @@
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.text {
+  column-gap: var(--space-sm);
+}
+
+.buttons {
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .two {
+    column-count: 2;
+  }
+}

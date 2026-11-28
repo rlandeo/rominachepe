@@ -1,0 +1,19 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  min-height: 100svh;
+  padding-bottom: var(--space-section);
+  color: var(--color-foreground);
+  background: var(--color-background);
+}
+
+/* Si la página no arranca con una cabecera con imagen, deja lugar al header */
+.main > :first-child:not([data-fullbleed]) {
+  padding-top: calc(var(--header-height) + var(--space-lg));
+}
+
+/* Después de una cabecera con imagen, el espacio es menor (como en el diseño) */
+.main > [data-fullbleed]:first-child {
+  margin-bottom: calc(var(--space-section) * -0.35);
+}

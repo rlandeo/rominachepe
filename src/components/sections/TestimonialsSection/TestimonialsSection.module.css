@@ -1,0 +1,35 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: calc((100% - var(--space-md)) / 2);
+  padding: var(--space-md);
+  background: var(--color-surface);
+}
+
+.quote {
+  white-space: pre-line;
+}
+
+.author {
+  display: flex;
+  flex-direction: column;
+  margin-top: -0.25rem;
+}
+
+.author strong {
+  font-weight: 700;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 525 / 238;
+  margin-top: auto;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .card {
+    width: 85%;
+  }
+}
