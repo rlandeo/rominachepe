@@ -51,7 +51,6 @@
   font-size: var(--text-lead);
   font-weight: 700;
   line-height: var(--leading-body);
-  text-align: right;
 }
 
 /* Producción: título y galardones abajo a la derecha */
