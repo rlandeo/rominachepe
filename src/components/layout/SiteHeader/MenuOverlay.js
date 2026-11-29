@@ -54,10 +54,10 @@ export default function MenuOverlay({ links, lang, languageLabel, labels }) {
         inert={!open}
       >
         <div className={`container ${styles.overlayInner}`}>
-          <nav className={styles.nav}>
+          <nav className={styles.nav} style={{ "--count": links.length }}>
             <ul className={styles.links}>
-              {links.map((link) => (
-                <li key={link.id}>
+              {links.map((link, i) => (
+                <li key={link.id} className={styles.linkItem} style={{ "--i": i }}>
                   <Link href={link.href} className={styles.link} onClick={() => setOpen(false)}>
                     {link.label}
                   </Link>

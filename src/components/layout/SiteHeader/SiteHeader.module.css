@@ -103,18 +103,28 @@ body:has(main > [data-fullbleed]:first-child) .header {
   overflow-y: auto;
   color: var(--color-light);
   background: var(--color-menu-overlay);
-  opacity: 0;
+  /* Cortina: cerrada = recortada hacia arriba */
+  clip-path: inset(0 0 100% 0);
   visibility: hidden;
   pointer-events: none;
+  /* Al cerrar: los links salen primero, luego la cortina sube */
   transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+    clip-path 0.6s var(--menu-ease) 0.2s,
+    visibility 0s linear 0.8s;
+
+  --menu-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --menu-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --menu-stagger: 0.06s;
+  --menu-links-start: 0.35s;
 }
 
 .overlay[data-open="true"] {
-  opacity: 1;
+  clip-path: inset(0 0 0 0);
   visibility: visible;
   pointer-events: auto;
+  transition:
+    clip-path 0.8s var(--menu-ease),
+    visibility 0s linear 0s;
 }
 
 .overlayInner {
@@ -130,16 +140,6 @@ body:has(main > [data-fullbleed]:first-child) .header {
   display: flex;
   flex-direction: column;
   gap: clamp(2.5rem, 6svh, 4.5rem);
-  transform: translateY(1rem);
-  opacity: 0;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s ease;
-}
-
-.overlay[data-open="true"] .nav {
-  transform: translateY(0);
-  opacity: 1;
 }
 
 .links {
@@ -148,12 +148,31 @@ body:has(main > [data-fullbleed]:first-child) .header {
   gap: clamp(0.625rem, 1.8svh, 1.125rem);
 }
 
+/* Máscara: el link asoma desde debajo de este borde.
+   El padding/margin negativo evita recortar los descendentes. */
+.linkItem {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
 .link {
   display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, min(3.2vw + 1.25rem, 7.5svh), 4rem);
   line-height: 1.05;
-  transition: color 0.2s ease;
+  transform: translateY(110%);
+  transition:
+    transform 0.3s var(--menu-ease) 0s,
+    color 0.2s ease;
+}
+
+.overlay[data-open="true"] .link {
+  transform: translateY(0);
+  transition:
+    transform 0.9s var(--menu-ease-out)
+      calc(var(--menu-links-start) + var(--i, 0) * var(--menu-stagger)),
+    color 0.2s ease;
 }
 
 .link:hover,
@@ -162,10 +181,56 @@ body:has(main > [data-fullbleed]:first-child) .header {
 }
 
 .language {
+  display: inline-block;
+  align-self: flex-start;
   font-size: var(--text-xs);
   font-weight: 700;
   line-height: var(--leading-label);
   letter-spacing: var(--tracking-button);
   text-transform: uppercase;
-  transition: color 0.2s ease;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.2s ease 0s,
+    transform 0.2s ease 0s,
+    color 0.2s ease;
+}
+
+.overlay[data-open="true"] .language {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s ease
+      calc(var(--menu-links-start) + (var(--count, 0) + 1) * var(--menu-stagger)),
+    transform 0.6s var(--menu-ease-out)
+      calc(var(--menu-links-start) + (var(--count, 0) + 1) * var(--menu-stagger)),
+    color 0.2s ease;
+}
+
+/* Movimiento reducido: solo fundido, sin cortina ni desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    clip-path: none;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .overlay[data-open="true"] {
+    clip-path: none;
+    opacity: 1;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s;
+  }
+
+  .link,
+  .overlay[data-open="true"] .link,
+  .language,
+  .overlay[data-open="true"] .language {
+    transform: none;
+    opacity: 1;
+    transition: color 0.2s ease;
+  }
 }
