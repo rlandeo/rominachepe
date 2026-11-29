@@ -1,16 +1,60 @@
 .header {
-  position: absolute;
-  inset: 0 0 auto;
+  /* Fijo siempre; se oculta al bajar y reaparece al subir (ver HeaderShell).
+     Se anima `top` en lugar de `transform` para no crear un containing block
+     que rompa el overlay del menú (position: fixed). */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
   height: var(--header-height);
   /* Evita el salto lateral al ocultarse la barra de scroll (ver MenuOverlay) */
   padding-right: var(--scrollbar-compensation, 0px);
   color: var(--color-foreground);
+  transition:
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
 }
 
 /* Sobre las cabeceras con imagen el header es siempre claro */
 body:has(main > [data-fullbleed]:first-child) .header {
   color: var(--color-light);
+}
+
+/* Oculto al hacer scroll hacia abajo (visible de nuevo si recibe foco) */
+.header[data-state="hidden"]:not(:focus-within) {
+  top: calc(-1 * var(--header-height) - 1px);
+}
+
+/* Fondo semitransparente en un pseudo-elemento: `backdrop-filter` en el
+   propio header crearía un containing block y rompería el overlay del menú. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--color-background) 65%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Visible al hacer scroll hacia arriba: con fondo para ser legible */
+.header[data-state="pinned"],
+body:has(main > [data-fullbleed]:first-child) .header[data-state="pinned"] {
+  color: var(--color-foreground);
+}
+
+.header[data-state="pinned"]::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: color 0.2s ease;
+  }
 }
 
 .inner {

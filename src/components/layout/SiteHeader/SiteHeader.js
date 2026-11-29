@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLinkUrl } from "@/lib/storyblok-utils";
 import MenuOverlay from "./MenuOverlay";
+import HeaderShell from "./HeaderShell";
 import styles from "./SiteHeader.module.css";
 
 const FALLBACK_LABEL = { es: "ENGLISH", en: "ESPAÑOL" };
@@ -11,7 +12,7 @@ export default function SiteHeader({ config = {}, lang }) {
     .map((item) => ({ id: item._uid, label: item.label, href: getLinkUrl(item.link, lang) }));
 
   return (
-    <header className={styles.header}>
+    <HeaderShell>
       <div className={`container ${styles.inner}`}>
         <Link href={`/${lang}`} className={styles.logo} aria-label="Romina Chepe – inicio">
           {config.logo_text || "RC"}
@@ -23,6 +24,6 @@ export default function SiteHeader({ config = {}, lang }) {
           labels={lang === "en" ? { open: "Open menu", close: "Close menu" } : { open: "Abrir menú", close: "Cerrar menú" }}
         />
       </div>
-    </header>
+    </HeaderShell>
   );
 }
