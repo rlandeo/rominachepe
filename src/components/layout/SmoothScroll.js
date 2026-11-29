@@ -5,6 +5,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "lenis/dist/lenis.css";
+import CustomScrollbar from "./CustomScrollbar/CustomScrollbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +38,7 @@ export default function SmoothScroll({ children }) {
       }}
     >
       <GsapSync />
+      <CustomScrollbar />
       {children}
     </ReactLenis>
   );

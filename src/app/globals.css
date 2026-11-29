@@ -137,6 +137,18 @@
         scrollbar-color: color-mix(in srgb, var(--color-light) 25%, transparent) transparent;
       }
 
+      /* Con mouse, la barra del documento es propia (<CustomScrollbar />):
+         flota sobre el contenido con el riel transparente. Se oculta la nativa. */
+      @media (hover: hover) and (pointer: fine) {
+        html {
+          scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
       /* Fallback para navegadores sin `scrollbar-color` (Safari) */
       @supports not (scrollbar-color: auto) {
         ::-webkit-scrollbar {

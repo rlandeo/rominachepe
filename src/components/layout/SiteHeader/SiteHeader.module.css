@@ -21,34 +21,17 @@ body:has(main > [data-fullbleed]:first-child) .header {
   color: var(--color-light);
 }
 
-/* Oculto al hacer scroll hacia abajo (visible de nuevo si recibe foco) */
-.header[data-state="hidden"]:not(:focus-within) {
+/* Oculto al hacer scroll hacia abajo. Vuelve a mostrarse solo con foco de
+   teclado (`:focus-visible`): con `:focus-within`, el foco que deja un clic
+   (p. ej. en el logo al volver a la portada) lo dejaba fijo. */
+.header[data-state="hidden"]:not(:has(:focus-visible)) {
   top: calc(-1 * var(--header-height) - 1px);
 }
 
-/* Fondo semitransparente en un pseudo-elemento: `backdrop-filter` en el
-   propio header crearía un containing block y rompería el overlay del menú. */
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: color-mix(in srgb, var(--color-background) 65%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-/* Visible al hacer scroll hacia arriba: con fondo para ser legible */
+/* Visible al hacer scroll hacia arriba */
 .header[data-state="pinned"],
 body:has(main > [data-fullbleed]:first-child) .header[data-state="pinned"] {
   color: var(--color-foreground);
-}
-
-.header[data-state="pinned"]::before {
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

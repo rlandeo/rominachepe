@@ -1,0 +1,105 @@
+/* Barra de scroll propia: flota sobre el contenido, riel transparente.
+   Solo en dispositivos con mouse; en táctiles queda la barra nativa
+   (que ya es superpuesta). Ver también globals.css. */
+.scrollbar {
+  --sb-width: 14px;
+  --sb-color: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  --sb-color-active: color-mix(in srgb, var(--color-foreground) 65%, transparent);
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  /* Sobre el header (10), debajo del menú desplegable (100) */
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  width: var(--sb-width);
+  user-select: none;
+  touch-action: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scrollbar {
+    display: flex;
+  }
+}
+
+.scrollbar[data-hidden="true"] {
+  visibility: hidden;
+}
+
+/* ── Flechas ── */
+.arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--sb-width);
+  height: var(--sb-width);
+  padding: 2px;
+  color: var(--sb-color);
+  cursor: default;
+  transition: color 0.2s ease;
+}
+
+.arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.up svg {
+  transform: rotate(90deg);
+}
+
+.down svg {
+  transform: rotate(-90deg);
+}
+
+.arrow:hover {
+  color: var(--sb-color-active);
+}
+
+.arrow:active {
+  color: var(--color-accent);
+}
+
+/* ── Riel (transparente) ── */
+.track {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Pulgar: área de agarre ancha, trazo visible fino ── */
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 32px;
+  will-change: transform;
+}
+
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  border-radius: 999px;
+  background: var(--sb-color);
+  transition:
+    background-color 0.2s ease,
+    inset 0.2s ease;
+}
+
+.scrollbar:hover .thumb::before {
+  inset: 0 3px;
+}
+
+.thumb:hover::before {
+  background: var(--sb-color-active);
+}
+
+.scrollbar[data-dragging="true"] .thumb::before {
+  inset: 0 3px;
+  background: var(--color-accent);
+}
