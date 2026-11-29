@@ -8,6 +8,7 @@ export const number = (o = {}) => ({ type: "number", ...o });
 export const boolean = (o = {}) => ({ type: "boolean", ...o });
 export const asset = (o = {}) => ({ type: "asset", filetypes: ["images"], ...o });
 export const multiasset = (o = {}) => ({ type: "multiasset", filetypes: ["images"], ...o });
+export const video = (o = {}) => ({ type: "asset", filetypes: ["videos"], ...o });
 
 // Multilink: story, URL, email y asset (por ejemplo el PDF de un dossier)
 export const link = (o = {}) => ({

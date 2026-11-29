@@ -5,14 +5,32 @@
   overflow: hidden;
   color: var(--color-light); /* siempre sobre imagen */
   background: var(--color-bg-primary);
+
+  --hero-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .media {
   position: absolute;
   inset: 0;
+  will-change: transform;
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+  animation: heroMediaIn 1.8s var(--hero-ease-out) both;
 }
 
 .image {
+  object-position: 30% center;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: 30% center;
 }
 
@@ -22,6 +40,15 @@
   background: var(--color-overlay);
 }
 
+/* Se oscurece con el scroll (GSAP) para dar profundidad */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .content {
   position: relative;
   display: flex;
@@ -29,10 +56,28 @@
   align-items: flex-end;
   gap: var(--space-xl);
   padding-block: calc(var(--header-height) + var(--space-lg)) var(--space-lg);
+  will-change: transform, opacity;
+}
+
+/* Máscara del título: el texto asoma desde abajo.
+   El padding/margin negativo evita recortar los descendentes. */
+.mask {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 .title {
   font-size: var(--text-display);
+  animation: heroReveal 1.2s var(--hero-ease-out) 0.35s both;
+}
+
+.subtitle {
+  animation: heroFadeUp 1s var(--hero-ease-out) 0.7s both;
+}
+
+.extra {
+  animation: heroFadeUp 1s var(--hero-ease-out) 0.85s both;
 }
 
 /* Portada: bloque de textos a la derecha, centrado verticalmente */
@@ -76,11 +121,56 @@
     justify-content: flex-end;
   }
 
-  .image {
+  .image,
+  .video {
     object-position: 20% center;
   }
 
   .extra {
     justify-content: flex-start;
+  }
+}
+
+/* ── Animación de entrada ── */
+@keyframes heroMediaIn {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Movimiento reducido: sin video (queda la imagen) ni animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    display: none;
+  }
+
+  .mediaInner,
+  .title,
+  .subtitle,
+  .extra {
+    animation: none;
   }
 }

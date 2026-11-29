@@ -3,24 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { LOCALE_COOKIE, switchLocalePath } from "@/lib/i18n";
 import styles from "./SiteHeader.module.css";
 
 export default function MenuOverlay({ links, lang, languageLabel, labels }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const lenis = useLenis();
   const targetLang = lang === "es" ? "en" : "es";
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
+    lenis?.stop();
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
+      lenis?.start();
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, lenis]);
 
   const rememberLanguage = () => {
     document.cookie = `${LOCALE_COOKIE}=${targetLang}; path=/; max-age=31536000; samesite=lax`;
@@ -52,6 +56,7 @@ export default function MenuOverlay({ links, lang, languageLabel, labels }) {
         aria-modal="true"
         aria-hidden={!open}
         inert={!open}
+        data-lenis-prevent
       >
         <div className={`container ${styles.overlayInner}`}>
           <nav className={styles.nav} style={{ "--count": links.length }}>

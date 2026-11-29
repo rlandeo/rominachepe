@@ -6,6 +6,7 @@ export default function HeroSection({ blok }) {
     <HeroLayout
       {...storyblokEditable(blok)}
       image={blok.background_image}
+      video={blok.background_video}
       title={blok.title}
       subtitle={blok.subtitle}
       variant="home"

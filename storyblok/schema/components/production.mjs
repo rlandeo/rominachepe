@@ -1,4 +1,4 @@
-import { text, textarea, asset, options, bloks, tab, background, withPos } from "../fields.mjs";
+import { text, textarea, asset, video, options, bloks, tab, background, withPos } from "../fields.mjs";
 import { sectionNames } from "../index.mjs";
 
 export const STATUS_OPTIONS = [
@@ -17,6 +17,11 @@ export default {
     cover_image: asset({
       display_name: "Imagen de portada",
       description: "Fondo del hero de la página de la obra (horizontal, mín. 1920px de ancho).",
+    }),
+    cover_video: video({
+      display_name: "Video de portada",
+      description:
+        "Opcional. Reemplaza la imagen de portada en el hero (la imagen queda de respaldo). MP4 (H.264) sin audio, idealmente de menos de 8 MB.",
     }),
     poster: asset({
       display_name: "Póster",
