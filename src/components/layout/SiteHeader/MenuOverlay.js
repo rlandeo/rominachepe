@@ -16,12 +16,18 @@ export default function MenuOverlay({ links, lang, languageLabel, labels }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const root = document.documentElement;
+    // Ancho de la barra de scroll (0 en móviles / scrollbars superpuestas).
+    // Se compensa con padding para que el layout no salte al ocultarla.
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--scrollbar-compensation", `${scrollbarWidth}px`);
     lenis?.stop();
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
       lenis?.start();
       document.body.style.overflow = "";
+      root.style.removeProperty("--scrollbar-compensation");
       window.removeEventListener("keydown", onKey);
     };
   }, [open, lenis]);
