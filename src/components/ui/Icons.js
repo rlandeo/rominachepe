@@ -1,21 +1,5 @@
 // Íconos del diseño (Figma), dibujados con currentColor para heredar el color del tema.
 
-export function MenuIcon(props) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
-      <path d="M6 24H42M6 12H42M6 36H42" stroke="currentColor" strokeWidth="6" strokeLinecap="square" />
-    </svg>
-  );
-}
-
-export function CloseIcon(props) {
-  return (
-    <svg viewBox="0 0 30.6429 33" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M30.6429 27.2381L24.348 33L15.305 22.3452L6.22932 33L0 28.373L9.30917 16.5L0 5.6746L6.22932 0L15.305 10.6548L24.348 0L30.6429 5.6746L21.3337 16.5L30.6429 27.2381Z" />
-    </svg>
-  );
-}
-
 // Flecha "<" del carrusel; la flecha derecha se rota por CSS.
 export function ChevronIcon(props) {
   return (

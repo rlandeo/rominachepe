@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { LOCALE_COOKIE, switchLocalePath } from "@/lib/i18n";
 import styles from "./SiteHeader.module.css";
 
@@ -32,50 +31,51 @@ export default function MenuOverlay({ links, lang, languageLabel, labels }) {
       <button
         type="button"
         className={styles.iconButton}
-        onClick={() => setOpen(true)}
-        aria-label={labels.open}
+        data-open={open}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? labels.close : labels.open}
         aria-expanded={open}
         aria-controls="site-menu"
       >
-        <MenuIcon />
+        <span className={styles.menuIcon} aria-hidden="true">
+          <span className={styles.menuBar} />
+          <span className={styles.menuBar} />
+          <span className={styles.menuBar} />
+        </span>
       </button>
 
-      {open && (
-        <div id="site-menu" className={styles.overlay} role="dialog" aria-modal="true">
-          <div className={`container ${styles.overlayInner}`}>
-            <button
-              type="button"
-              className={`${styles.iconButton} ${styles.close}`}
-              onClick={() => setOpen(false)}
-              aria-label={labels.close}
-              autoFocus
+      <div
+        id="site-menu"
+        className={styles.overlay}
+        data-open={open}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className={`container ${styles.overlayInner}`}>
+          <nav className={styles.nav}>
+            <ul className={styles.links}>
+              {links.map((link) => (
+                <li key={link.id}>
+                  <Link href={link.href} className={styles.link} onClick={() => setOpen(false)}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={switchLocalePath(pathname, targetLang)}
+              hrefLang={targetLang}
+              lang={targetLang}
+              className={styles.language}
+              onClick={rememberLanguage}
             >
-              <CloseIcon />
-            </button>
-
-            <nav className={styles.nav}>
-              <ul className={styles.links}>
-                {links.map((link) => (
-                  <li key={link.id}>
-                    <Link href={link.href} className={styles.link} onClick={() => setOpen(false)}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={switchLocalePath(pathname, targetLang)}
-                hrefLang={targetLang}
-                lang={targetLang}
-                className={styles.language}
-                onClick={rememberLanguage}
-              >
-                {languageLabel}
-              </a>
-            </nav>
-          </div>
+              {languageLabel}
+            </a>
+          </nav>
         </div>
-      )}
+      </div>
     </>
   );
 }

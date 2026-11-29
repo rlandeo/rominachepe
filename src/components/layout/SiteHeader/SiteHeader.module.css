@@ -22,19 +22,76 @@ body:has(main > [data-fullbleed]:first-child) .header {
   font-family: var(--font-display);
   font-size: var(--text-sm);
   line-height: 1;
+  transition: color 0.25s ease;
+}
+
+.logo:hover {
+  color: var(--color-accent);
 }
 
 .iconButton {
+  position: relative;
+  z-index: 101;
   display: grid;
   place-items: center;
   width: var(--icon-size);
   height: var(--icon-size);
   color: inherit;
+  transition: color 0.25s ease;
 }
 
-.iconButton svg {
+.iconButton[data-open="true"] {
+  color: var(--color-light);
+}
+
+.iconButton:hover {
+  color: var(--color-accent);
+}
+
+.menuIcon {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.menuBar {
+  position: absolute;
+  top: 43.75%;
+  left: 12.5%;
+  right: 12.5%;
+  height: 12.5%;
+  background: currentColor;
+  transform-origin: center;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.menuBar:nth-child(1) {
+  transform: translateY(-200%);
+}
+
+.menuBar:nth-child(2) {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.menuBar:nth-child(3) {
+  transform: translateY(200%);
+}
+
+.iconButton[data-open="true"] .menuBar:nth-child(1) {
+  transform: translateY(0) rotate(45deg);
+}
+
+.iconButton[data-open="true"] .menuBar:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.iconButton[data-open="true"] .menuBar:nth-child(3) {
+  transform: translateY(0) rotate(-45deg);
 }
 
 /* ── Menú desplegable ── */
@@ -42,12 +99,22 @@ body:has(main > [data-fullbleed]:first-child) .header {
   position: fixed;
   inset: 0;
   z-index: 100;
+  height: 100dvh;
   overflow-y: auto;
   color: var(--color-light);
   background: var(--color-menu-overlay);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  animation: fade-in 0.25s ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .overlayInner {
@@ -55,32 +122,37 @@ body:has(main > [data-fullbleed]:first-child) .header {
   display: flex;
   align-items: center;
   min-height: 100%;
-  padding-block: var(--header-height);
-}
-
-.close {
-  position: absolute;
-  top: calc((var(--header-height) - var(--icon-size)) / 2);
-  right: 0;
-  padding: 0.5rem;
+  padding-top: var(--header-height);
+  padding-bottom: clamp(1.5rem, 4svh, 3.5rem);
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: clamp(2.5rem, 6svh, 4.5rem);
+  transform: translateY(1rem);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.overlay[data-open="true"] .nav {
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: clamp(0.625rem, 1.8svh, 1.125rem);
 }
 
 .link {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1;
+  font-size: clamp(1.75rem, min(3.2vw + 1.25rem, 7.5svh), 4rem);
+  line-height: 1.05;
   transition: color 0.2s ease;
 }
 
@@ -96,10 +168,4 @@ body:has(main > [data-fullbleed]:first-child) .header {
   letter-spacing: var(--tracking-button);
   text-transform: uppercase;
   transition: color 0.2s ease;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
 }
