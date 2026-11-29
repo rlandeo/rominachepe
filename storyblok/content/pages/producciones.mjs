@@ -8,10 +8,10 @@ export default {
   folder: "producciones",
   startpage: true,
   content: blok("page", {
+    title: tr("Producciones", "Productions"),
     background: "primary",
     seo_title: tr("Producciones", "Productions"),
     body: [
-      blok("page_header_section", { title: tr("Producciones", "Productions") }),
       blok("text_section", { text: tr(introText, introTextEn), columns: "2" }),
       ...productionSections(),
     ],

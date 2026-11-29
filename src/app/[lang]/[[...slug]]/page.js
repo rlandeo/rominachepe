@@ -25,7 +25,7 @@ export async function generateMetadata(props) {
   const image = content.cover_image?.filename || content.poster?.filename;
 
   return {
-    title: content.seo_title || content.title || story.name,
+    title: content.seo_title || content.title?.replace(/\s+/g, " ") || story.name,
     description: content.seo_description || undefined,
     alternates: {
       canonical: path,
@@ -46,5 +46,6 @@ export default async function StoryPage(props) {
   if (!story) notFound();
 
   // Solo props primitivas: se reenvían también en el live editing del Visual Editor.
-  return <StoryblokStory story={story} lang={lang} pageTitle={story.content.title || story.name} />;
+  // `pageTitle` identifica la página de origen en el formulario de contacto (las producciones usan su título).
+  return <StoryblokStory story={story} lang={lang} pageTitle={story.name} />;
 }

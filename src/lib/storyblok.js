@@ -5,7 +5,7 @@ import Production from "@/components/Production/Production";
 import AwardItem from "@/components/Production/AwardItem";
 import Button from "@/components/ui/Button/Button";
 import HeroSection from "@/components/sections/HeroSection/HeroSection";
-import PageHeaderSection from "@/components/sections/PageHeaderSection/PageHeaderSection";
+import MediaSection from "@/components/sections/MediaSection/MediaSection";
 import TextSection from "@/components/sections/TextSection/TextSection";
 import QuoteImageSection from "@/components/sections/QuoteImageSection/QuoteImageSection";
 import QuoteSection from "@/components/sections/QuoteSection/QuoteSection";
@@ -28,7 +28,7 @@ export const components = {
   award_item: AwardItem,
   button: Button,
   hero_section: HeroSection,
-  page_header_section: PageHeaderSection,
+  media_section: MediaSection,
   text_section: TextSection,
   quote_image_section: QuoteImageSection,
   quote_section: QuoteSection,

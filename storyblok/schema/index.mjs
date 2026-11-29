@@ -1,7 +1,7 @@
 // Bloques de sección (pueden ir en page.body / production.body)
 export const sectionNames = [
   "hero_section",
-  "page_header_section",
+  "media_section",
   "text_section",
   "quote_image_section",
   "quote_section",

@@ -19,10 +19,10 @@ Este documento propone el modelo de contenido para Storyblok a partir del diseñ
 | Página | Slug | Content type | Fondo | Secciones (en orden) |
 |---|---|---|---|---|
 | Portada | `home` | `page` | `primary` | `hero_section`, `text_section`, `productions_section` (En distribución, grilla), `productions_section` (En proceso, grilla), `productions_section` (Anteriores, lista) |
-| Producciones | `producciones/` (página de inicio de la carpeta) | `page` | `primary` | Igual que la Portada **sin el hero**: `page_header_section`, `text_section` (opcional), `productions_section` ×3 |
+| Producciones | `producciones/` (página de inicio de la carpeta) | `page` | `primary` | Igual que la Portada **sin el hero**: título de la página, `text_section` (opcional), `productions_section` ×3 |
 | Detalle de producción (ej. Rota) | `producciones/rota` | `production` | `primary` | **Hero automático** (con los datos de la obra) + `body`: `text_section` (Sinopsis + botones), `quote_section`, `gallery_section`, `credits_section`, `press_section`, `performances_section`, `contact_form_section` (Me interesa esta obra) |
-| Bio | `bio` | `page` | `secondary` | `page_header_section`, `text_section`, `quote_image_section`, `text_section` |
-| Asesorías | `asesorias` | `page` | `secondary` | `page_header_section`, `text_section` (Mi propio terreno), `press_section`, `testimonials_section`, `contact_form_section` (Hablemos de tu proyecto) |
+| Bio | `bio` | `page` | `secondary` | título de la página, `media_section`, `text_section`, `quote_image_section`, `text_section` |
+| Asesorías | `asesorias` | `page` | `secondary` | título de la página, `media_section`, `text_section` (Mi propio terreno), `press_section`, `testimonials_section`, `contact_form_section` (Hablemos de tu proyecto) |
 | Contacto | `contacto` | `page` | a elección | `contact_form_section` (el mismo bloque del final de Producción / Asesorías) |
 
 > En Figma, Bio (petróleo) y Asesorías (verde) tienen fondos distintos, pero en realidad comparten **un único color secundario editable**. Los dos colores del diseño sirven para comprobar que los componentes funcionan con fondos oscuros y claros.
@@ -55,6 +55,7 @@ Content type genérico (el de la guía) con un campo extra para el fondo.
 
 | Campo | Tipo | Requerido | Notas |
 |---|---|---|---|
+| title | textarea | | Título grande (Righteous 110px) arriba de la página, `<h1>`. Opcional en todas las páginas. Textarea para respetar los saltos de línea (`white-space: pre-line`). Si le sigue un `media_section`, quedan pegados (`--space-lg`). |
 | body | bloks → bloques de sección | sí | Solo admite bloques de sección. |
 | background | option: `primary` / `secondary` | sí | `primary` = fondo fijo `#0D1215`. `secondary` = color editable en `site_config` (Bio / Asesorías). Default `primary`. |
 | seo_title | text | | Pestaña SEO. Traducible. |
@@ -132,13 +133,15 @@ Cubre la primera pantalla (1512×970) con una foto de fondo y el título alinead
 
 > El hero de las producciones **no es este bloque**: lo arma `Production.js` con `cover_image`, `title` y `awards` de la obra. Los dos comparten estilos a través de un componente de UI `HeroLayout`.
 
-### 3.2. `page_header_section` — Título de página + imagen
-Encabezado de las páginas internas (Bio, Asesorías): título enorme (Righteous 110px) y debajo una imagen a todo el ancho del contenedor (1250×834).
+### 3.2. `media_section` — Imagen / video
+Imagen o video a todo el ancho del contenedor (por ejemplo, debajo del título en Bio y Asesorías). Se puede usar en cualquier página o producción. El render vive en el componente de UI reutilizable `ui/Media/Media.js`.
 
 | Campo | Tipo | Requerido | Notas |
 |---|---|---|---|
-| title | textarea | sí | "Productora artística⏎y gestora cultural". Textarea para respetar el salto de línea del diseño (`white-space: pre-line`). |
-| image | asset | | Foto horizontal (~3:2). Opcional. |
+| image | asset (imagen) | | Sola, o como portada / respaldo del video. |
+| video | asset (video) | | Opcional. MP4 (H.264), idealmente < 8 MB. |
+| autoplay | boolean | | Default `true`: sin sonido, en bucle, solo mientras está en pantalla (en pausa / oculto con movimiento reducido). `false`: video con controles. |
+| ratio | option: `3/2` / `16/9` / `4/5` / `1/1` / `original` | | Default `3/2` (1250×834 del diseño). |
 
 ### 3.3. `text_section` — Texto a dos columnas (título y botones opcionales)
 El bloque más repetido del sitio: Portada (intro, **sin título**), Bio (×2, **sin título**), Asesorías ("Mi propio terreno", **con título**) y Producción ("Sinopsis", **con título y botonera**).
@@ -337,7 +340,7 @@ Ver sección 2.
 | `production` (+ `award_item`) | `Production` + `ProductionHero` (+ `AwardItem`) | `components/Production/` | |
 | `site_config` | `SiteHeader` + `MenuOverlay` + `LanguageSwitcher` + `ThemeStyles` | `components/layout/` | ✔ (menú) |
 | `hero_section` | `HeroSection` | `sections/HeroSection/` | |
-| `page_header_section` | `PageHeaderSection` | `sections/PageHeaderSection/` | |
+| `media_section` | `MediaSection` (+ `ui/Media`) | `sections/MediaSection/` | ✔ (video automático) |
 | `text_section` | `TextSection` | `sections/TextSection/` | |
 | `quote_image_section` | `QuoteImageSection` | `sections/QuoteImageSection/` | |
 | `quote_section` | `QuoteSection` | `sections/QuoteSection/` | |
@@ -349,7 +352,7 @@ Ver sección 2.
 | `productions_section` | `ProductionsSection` (+ `ProductionCard`) | `sections/ProductionsSection/` | |
 | `contact_form_section` | `ContactFormSection` (+ `ContactForm`) | `sections/ContactFormSection/` | ✔ (form) |
 | `button` | `Button` + `ButtonGroup` | `ui/Button/` | |
-| — | `Carousel`, `HeroLayout`, `RichText` | `ui/` | ✔ (Carousel) |
+| — | `Carousel`, `HeroLayout`, `Media`, `RichText` | `ui/` | ✔ (Carousel) |
 
 Total: **3 content types, 12 bloques de sección, 7 sub-bloques.**
 

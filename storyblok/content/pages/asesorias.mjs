@@ -41,6 +41,7 @@ export default {
   name: "Asesorías",
   slug: "asesorias",
   content: blok("page", {
+    title: tr("Asesorías para proyectos teatrales", "Consulting for theatre projects"),
     background: "secondary",
     seo_title: tr("Asesorías para proyectos teatrales", "Consulting for theatre projects"),
     seo_description: tr(
@@ -48,8 +49,7 @@ export default {
       "Strategic support, funding and touring for theatre projects."
     ),
     body: [
-      blok("page_header_section", {
-        title: tr("Asesorías para proyectos teatrales", "Consulting for theatre projects"),
+      blok("media_section", {
         image: img("romina-butacas.jpg", "Romina Chepe sentada en la platea de un teatro"),
       }),
       blok("text_section", {

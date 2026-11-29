@@ -1,0 +1,34 @@
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+/* Proporción original: el alto lo define la imagen / el video */
+.natural .image,
+.natural .video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Proporción fija: imagen y video cubren el recuadro */
+.fixed .video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Con controles no se recorta el video */
+.fixed .controls {
+  object-fit: contain;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hideOnReducedMotion {
+    display: none;
+  }
+}

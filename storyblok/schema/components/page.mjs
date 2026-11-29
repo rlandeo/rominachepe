@@ -7,6 +7,10 @@ export default {
   is_root: true,
   is_nestable: false,
   schema: withPos({
+    title: textarea({
+      display_name: "Título (opcional)",
+      description: "Título grande arriba de la página. Los saltos de línea se respetan.",
+    }),
     body: bloks(sectionNames, { display_name: "Secciones" }),
     background: background(),
     seo_title: text({ display_name: "Título SEO" }),

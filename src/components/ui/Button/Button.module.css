@@ -14,18 +14,57 @@
   text-transform: uppercase;
   text-align: center;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  --button-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Flecha que aparece en hover: crece desde ancho 0 y, como el contenido está
+   centrado, empuja el texto levemente hacia la izquierda. */
+.button::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0;
+  height: 0.9em;
+  margin-left: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M1 8h13M9 3l5 5-5 5'/%3E%3C/svg%3E")
+    no-repeat right center / 0.9em 0.9em;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M1 8h13M9 3l5 5-5 5'/%3E%3C/svg%3E")
+    no-repeat right center / 0.9em 0.9em;
+  opacity: 0;
+  transform: translateX(-0.4em);
+  transition:
+    width 0.35s var(--button-ease),
+    margin-left 0.35s var(--button-ease),
+    opacity 0.25s ease,
+    transform 0.35s var(--button-ease);
+}
+
+.button:hover:not(:disabled)::after,
+.button:focus-visible::after {
+  width: 0.9em;
+  margin-left: 0.6em;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::after {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* Hover: fundido suave de relleno y texto */
 .primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
   border-color: var(--color-accent);
 }
 
-.primary:hover {
+.primary:hover:not(:disabled) {
   background: transparent;
   color: var(--color-foreground);
 }
@@ -36,7 +75,7 @@
   border-color: var(--color-border);
 }
 
-.secondary:hover {
+.secondary:hover:not(:disabled) {
   background: var(--color-foreground);
   color: var(--color-background);
 }

@@ -4,6 +4,7 @@ export default {
   name: "Bio",
   slug: "bio",
   content: blok("page", {
+    title: tr("Productora artística\ny gestora cultural", "Artistic producer\nand cultural manager"),
     background: "secondary",
     seo_title: tr("Bio", "Bio"),
     seo_description: tr(
@@ -11,8 +12,7 @@ export default {
       "Romina Chepe, artistic producer and cultural manager."
     ),
     body: [
-      blok("page_header_section", {
-        title: tr("Productora artística\ny gestora cultural", "Artistic producer\nand cultural manager"),
+      blok("media_section", {
         image: img("romina-butacas.jpg", "Romina Chepe sentada en la platea de un teatro"),
       }),
       blok("text_section", {

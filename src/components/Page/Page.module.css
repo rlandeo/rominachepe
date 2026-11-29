@@ -17,3 +17,13 @@
 .main > [data-fullbleed]:first-child {
   margin-bottom: calc(var(--space-section) * -0.35);
 }
+
+.title {
+  font-size: var(--text-xxl);
+  white-space: pre-line;
+}
+
+/* Título seguido de una imagen / video: van juntos (como en el diseño) */
+.header:has(+ [data-media-section]) {
+  margin-bottom: calc(var(--space-lg) - var(--space-section));
+}
