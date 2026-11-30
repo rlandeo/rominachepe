@@ -48,5 +48,6 @@ export function proxy(request) {
 
 export const config = {
   // Excluye API, archivos internos de Next y cualquier archivo con extensión.
-  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
+  // También los iconos generados (/icon, /apple-icon), que no llevan extensión.
+  matcher: ["/((?!api|_next/static|_next/image|icon|apple-icon|.*\\..*).*)"],
 };
