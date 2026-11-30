@@ -33,6 +33,12 @@ export function getAssetDimensions(filename) {
   return match ? { width: Number(match[1]), height: Number(match[2]) } : null;
 }
 
+// URL redimensionada con el Image Service de Storyblok (https://www.storyblok.com/docs/image-service)
+export function storyblokImageUrl(src, width, quality = 75) {
+  if (!src?.includes("storyblok.com") || src.endsWith(".svg")) return src;
+  return `${src}/m/${width}x0/filters:quality(${quality})`;
+}
+
 // Focus point de Storyblok ("120x340:121x341") → object-position
 export function focusToPosition(asset) {
   const dims = getAssetDimensions(asset?.filename);

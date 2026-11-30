@@ -1,4 +1,4 @@
-import SbImage from "@/components/ui/SbImage";
+﻿import SbImage from "@/components/ui/SbImage";
 import AutoplayVideo from "./AutoplayVideo";
 import styles from "./Media.module.css";
 
@@ -19,7 +19,7 @@ const posterUrl = (image) => {
 };
 
 // Imagen o video reutilizable.
-// - Solo imagen: next/image con el focus point de Storyblok.
+// - Solo imagen: <img> (SbImage) con el focus point de Storyblok.
 // - Video con `autoplay`: sin sonido, en bucle (como fondo). La imagen queda debajo como
 //   respaldo mientras carga y con movimiento reducido.
 // - Video sin `autoplay`: con controles; la imagen se usa como portada.
