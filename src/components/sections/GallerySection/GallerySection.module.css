@@ -9,7 +9,13 @@
 }
 
 .image {
-  height: clamp(16rem, 10rem + 26vw, 43.25rem); /* 692px @ 1512px */
+  /* 692px @ 1512px, pero nunca más alto que el viewport disponible
+     (descontando header, flechas y separaciones) para que entre completo */
+  height: min(
+    clamp(16rem, 10rem + 26vw, 43.25rem),
+    calc(100svh - var(--header-height) - var(--icon-size) - var(--space-md) * 2)
+  );
+  min-height: 12rem;
   width: auto;
   max-width: 85vw;
 }
