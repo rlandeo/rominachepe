@@ -2,15 +2,13 @@
 export const COLORS = {
   dark: "#0D1215",
   light: "#F5F3F4",
-  bgSecondary: "#106669",
-  accent: "#92507E",
 };
 
 const HEX = /^#?([0-9a-f]{6})$/i;
 
-export function normalizeHex(value, fallback) {
-  const match = HEX.exec((value || "").trim());
-  return match ? `#${match[1].toUpperCase()}` : fallback;
+export function normalizeHex(value) {
+  const match = HEX.exec(typeof value === "string" ? value.trim() : "");
+  return match ? `#${match[1].toUpperCase()}` : null;
 }
 
 function luminance(hex) {
@@ -33,14 +31,19 @@ export function getContrastColor(background) {
     : COLORS.dark;
 }
 
-// Variables CSS globales a partir de site_config.
+// Variables CSS globales a partir de site_config (sin valores por defecto:
+// si Storyblok no trae un color válido, la variable no se define).
 export function themeVars(config = {}) {
-  const bgSecondary = normalizeHex(config.color_background_secondary, COLORS.bgSecondary);
-  const accent = normalizeHex(config.color_accent, COLORS.accent);
-  return {
-    "--color-bg-secondary": bgSecondary,
-    "--color-fg-secondary": getContrastColor(bgSecondary),
-    "--color-accent": accent,
-    "--color-on-accent": getContrastColor(accent),
-  };
+  const vars = {};
+  const bgSecondary = normalizeHex(config.color_background_secondary);
+  const accent = normalizeHex(config.color_accent);
+  if (bgSecondary) {
+    vars["--color-bg-secondary"] = bgSecondary;
+    vars["--color-fg-secondary"] = getContrastColor(bgSecondary);
+  }
+  if (accent) {
+    vars["--color-accent"] = accent;
+    vars["--color-on-accent"] = getContrastColor(accent);
+  }
+  return vars;
 }

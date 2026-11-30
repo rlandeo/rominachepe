@@ -20,16 +20,8 @@
     /* Fondos de página: primario fijo, secundario editable (Bio / Asesorías) */
     --color-bg-primary: var(--color-dark);
     --color-fg-primary: var(--color-light);
-    --color-bg-secondary: #106669;
-    /* site_config.color_background_secondary */
-    --color-fg-secondary: var(--color-light);
-    /* contraste calculado */
-
-    /* Acento editable */
-    --color-accent: #92507e;
-    /* site_config.color_accent */
-    --color-on-accent: var(--color-light);
-    /* contraste calculado */
+    /* --color-bg-secondary / --color-fg-secondary y --color-accent / --color-on-accent
+       se definen SOLO desde Storyblok (site_config) con <ThemeStyles />, sin valor por defecto. */
 
     --color-menu-overlay: var(--color-bg-primary);
   }
