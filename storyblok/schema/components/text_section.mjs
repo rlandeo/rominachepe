@@ -1,4 +1,4 @@
-import { text, richtext, option, bloks, withPos } from "../fields.mjs";
+import { text, richtext, option, withPos } from "../fields.mjs";
 
 export default {
   name: "text_section",
@@ -15,11 +15,6 @@ export default {
       ],
       { display_name: "Columnas", default_value: "2" }
     ),
-    buttons: bloks(["button"], {
-      display_name: "Botones",
-      maximum: 2,
-      description: "0, 1 o 2 botones. Con uno solo, se ubica a la derecha.",
-    }),
     anchor_id: text({ display_name: "ID de ancla", translatable: false }),
   }),
 };

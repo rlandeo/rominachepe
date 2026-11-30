@@ -143,8 +143,8 @@ Imagen o video a todo el ancho del contenedor (por ejemplo, debajo del título e
 | autoplay | boolean | | Default `true`: sin sonido, en bucle, solo mientras está en pantalla (en pausa / oculto con movimiento reducido). `false`: video con controles. |
 | ratio | option: `3/2` / `16/9` / `4/5` / `1/1` / `original` | | Default `3/2` (1250×834 del diseño). |
 
-### 3.3. `text_section` — Texto a dos columnas (título y botones opcionales)
-El bloque más repetido del sitio: Portada (intro, **sin título**), Bio (×2, **sin título**), Asesorías ("Mi propio terreno", **con título**) y Producción ("Sinopsis", **con título y botonera**).
+### 3.3. `text_section` — Texto a dos columnas (título opcional)
+El bloque más repetido del sitio: Portada (intro, **sin título**), Bio (×2, **sin título**), Asesorías ("Mi propio terreno", **con título**) y Producción ("Sinopsis", **con título**, seguido de un `buttons_section`).
 
 En Figma el texto **fluye de una columna a la otra** (por ejemplo "…intentará, a través / de recuerdos…"). Por eso se modela como **un único Rich Text** que se divide con `column-count: 2` en CSS, no como dos campos.
 
@@ -153,9 +153,15 @@ En Figma el texto **fluye de una columna a la otra** (por ejemplo "…intentará
 | title | text | **no** | "Sinopsis", "Mi propio terreno" (Subtítulo, Righteous 56px). Si está vacío no se renderiza ni deja espacio. |
 | text | richtext | sí | Mezcla regular y **negrita** (nombres de teatros, festivales, directores). |
 | columns | option: `1` / `2` | | Default `2`. En mobile siempre 1. |
-| buttons | bloks → `button` | | **0, 1 o 2 botones** (`maximum: 2`), cada uno con texto, link y variante editables. |
 
-**Comportamiento de la botonera** (grilla de 2 columnas iguales, misma grilla que el texto):
+### 3.3.b. `buttons_section` — Botones
+Bloque independiente con la botonera ("ME INTERESA" + "DESCARGAR DOSSIER" en Producción). Se puede poner debajo de cualquier sección: si no es el primer bloque de la página, queda pegado a la sección anterior (`--space-xl` en lugar del espacio entre secciones).
+
+| Campo | Tipo | Requerido | Notas |
+|---|---|---|---|
+| buttons | bloks → `button` | sí | **1 o 2 botones** (`maximum: 2`), cada uno con texto, link y variante editables. |
+
+**Comportamiento de la botonera** (grilla de 2 columnas iguales, misma grilla que el texto a dos columnas):
 - **2 botones:** uno en cada columna (como en el diseño: "ME INTERESA" + "DESCARGAR DOSSIER").
 - **1 botón:** ocupa media fila y se alinea **a la derecha** (columna 2).
 - Cada botón puede ser `primary` o `secondary` de forma independiente; pueden ser **los dos secundarios** (o los dos primarios).
@@ -351,10 +357,10 @@ Ver sección 2.
 | `testimonials_section` (+ `testimonial_card`) | `TestimonialsSection` (+ `TestimonialCard`) | `sections/TestimonialsSection/` | ✔ (carrusel) |
 | `productions_section` | `ProductionsSection` (+ `ProductionCard`) | `sections/ProductionsSection/` | |
 | `contact_form_section` | `ContactFormSection` (+ `ContactForm`) | `sections/ContactFormSection/` | ✔ (form) |
-| `button` | `Button` + `ButtonGroup` | `ui/Button/` | |
+| `buttons_section` (+ `button`) | `ButtonsSection` (+ `Button`, `ButtonGroup`) | `sections/ButtonsSection/` + `ui/Button/` | |
 | — | `Carousel`, `HeroLayout`, `Media`, `RichText` | `ui/` | ✔ (Carousel) |
 
-Total: **3 content types, 12 bloques de sección, 7 sub-bloques.**
+Total: **3 content types, 13 bloques de sección, 7 sub-bloques.**
 
 ---
 

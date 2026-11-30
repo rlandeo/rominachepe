@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button/Button";
 import HeroSection from "@/components/sections/HeroSection/HeroSection";
 import MediaSection from "@/components/sections/MediaSection/MediaSection";
 import TextSection from "@/components/sections/TextSection/TextSection";
+import ButtonsSection from "@/components/sections/ButtonsSection/ButtonsSection";
 import QuoteImageSection from "@/components/sections/QuoteImageSection/QuoteImageSection";
 import QuoteSection from "@/components/sections/QuoteSection/QuoteSection";
 import GallerySection from "@/components/sections/GallerySection/GallerySection";
@@ -30,6 +31,7 @@ export const components = {
   hero_section: HeroSection,
   media_section: MediaSection,
   text_section: TextSection,
+  buttons_section: ButtonsSection,
   quote_image_section: QuoteImageSection,
   quote_section: QuoteSection,
   gallery_section: GallerySection,

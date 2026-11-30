@@ -3,6 +3,7 @@ export const sectionNames = [
   "hero_section",
   "media_section",
   "text_section",
+  "buttons_section",
   "quote_image_section",
   "quote_section",
   "gallery_section",

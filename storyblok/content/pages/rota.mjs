@@ -53,6 +53,8 @@ export default {
             "ROTA tells, in the first person, the journey of a mother trying to rebuild her life after the tragedy that broke her forever. With poetic, raw language she will try, through memories and words, to work through the grief of being the mother of a monster and thus become a woman capable of transforming everything."
           )
         ),
+      }),
+      blok("buttons_section", {
         buttons: [
           blok("button", { text: tr("Me interesa", "I'm interested"), link: anchor("contacto"), variant: "primary" }),
           blok("button", { text: tr("Descargar dossier", "Download press kit"), link: anchor("contacto"), variant: "secondary" }),

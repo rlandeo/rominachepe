@@ -1,0 +1,5 @@
+/* Debajo de otra sección (por ejemplo un texto) los botones van pegados a ella,
+   con el espacio del diseño (--space-xl) en lugar del de entre secciones. */
+.section:not(:first-child) {
+  margin-top: calc(var(--space-xl) - var(--space-section));
+}
