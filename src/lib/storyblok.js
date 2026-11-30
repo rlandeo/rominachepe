@@ -1,4 +1,5 @@
 import { apiPlugin, storyblokInit } from "@storyblok/react/rsc";
+import { STORYBLOK_API_OPTIONS } from "@/lib/storyblok-config";
 
 import Page from "@/components/Page/Page";
 import Production from "@/components/Production/Production";
@@ -51,6 +52,6 @@ export const getStoryblokApi = storyblokInit({
   accessToken: process.env.NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN,
   use: [apiPlugin],
   components,
-  apiOptions: { region: process.env.NEXT_PUBLIC_STORYBLOK_REGION || "eu" },
+  apiOptions: { ...STORYBLOK_API_OPTIONS },
   enableFallbackComponent: true, // aviso visible si falta mapear un bloque
 });

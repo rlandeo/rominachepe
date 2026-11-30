@@ -1,13 +1,14 @@
 import { apiPlugin, storyblokInit } from "@storyblok/react/rsc";
 import { draftMode } from "next/headers";
 import { sbLanguage } from "@/lib/i18n";
+import { STORYBLOK_API_OPTIONS } from "@/lib/storyblok-config";
 
-// Cliente de la Content Delivery API (idempotente: storyblokInit reutiliza la instancia).
+// Cliente de la Content Delivery API (cada storyblokInit reemplaza la instancia global).
 // El registro de componentes vive en `@/lib/storyblok`.
 const getApi = storyblokInit({
   accessToken: process.env.NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN,
   use: [apiPlugin],
-  apiOptions: { region: process.env.NEXT_PUBLIC_STORYBLOK_REGION || "eu" },
+  apiOptions: { ...STORYBLOK_API_OPTIONS },
 });
 
 export const CACHE_TAG = "storyblok";
