@@ -23,15 +23,39 @@ async function getVersion() {
   return process.env.STORYBLOK_VERSION === "draft" ? "draft" : "published";
 }
 
+// Versión actual del contenido publicado (`cv`). Cambia cada vez que se publica algo.
+// Se cachea con el mismo tag que el contenido: el webhook la invalida junto con todo lo
+// demás. `revalidate` es una red de seguridad por si el webhook falla o no llega.
+const CV_REVALIDATE_SECONDS = 60;
+
+async function getCacheVersion() {
+  try {
+    const { data } = await getApi().get("cdn/spaces/me", {}, {
+      cache: "force-cache",
+      next: { tags: [CACHE_TAG], revalidate: CV_REVALIDATE_SECONDS },
+    });
+    return data?.space?.version || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function sbGet(path, params = {}, { forceDraft = false } = {}) {
   if (!process.env.NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN) return null;
   const version = forceDraft ? "draft" : await getVersion();
+
+  if (version === "draft") {
+    const { data } = await getApi().get(path, { version, ...params }, { cache: "no-store" });
+    return data;
+  }
+
+  // Con el `cv` actual en la URL, cada publicación genera URLs nuevas: el contenido de un
+  // `cv` dado no cambia nunca, así que se puede cachear indefinidamente sin quedar viejo.
+  const cv = await getCacheVersion();
   const { data } = await getApi().get(
     path,
-    { version, ...params },
-    version === "draft"
-      ? { cache: "no-store" }
-      : { cache: "force-cache", next: { tags: [CACHE_TAG] } }
+    { version, ...params, ...(cv ? { cv } : {}) },
+    { cache: "force-cache", next: { tags: [CACHE_TAG] } }
   );
   return data;
 }

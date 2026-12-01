@@ -12,4 +12,9 @@ const DEPLOYMENT_ID =
 export const STORYBLOK_API_OPTIONS = {
   region: process.env.NEXT_PUBLIC_STORYBLOK_REGION || "eu",
   headers: { "x-deployment-id": DEPLOYMENT_ID },
+  // Sin esto el cliente recuerda en memoria (por instancia del servidor) el último `cv`
+  // que vio y lo agrega a cada request. Como el `cv` forma parte de la URL, y la URL es la
+  // clave del Data Cache de Next y del CDN de Storyblok, una instancia con un `cv` viejo
+  // sigue sirviendo contenido viejo. El `cv` lo pasamos explícitamente en `storyblok-api.js`.
+  cache: { cv: "manual" },
 };
